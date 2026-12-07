@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>造血手账 · 赚钱第一性原理与灵感实验室</title>
+  <style>
+/*__INLINE_CSS__*/
+  </style>
+</head>
+<body>
+  <!-- Sticky Editorial Masthead -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>VOL.01 · FIRST-PRINCIPLES VALUE LAB · 合规造血研究手账</span>
+      <span>公理：收入 = 触达流量 × 信任转化率 × 痛点客单价 × 杠杆率</span>
+    </div>
+    <div class="masthead-main">
+      <a href="#" class="brand">
+        <span class="brand-seal">第一性原理</span>
+        <span class="brand-title">造血手账 · 赚钱研究与灵感实验室</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#sec-principles" class="nav-link">01 底层认知</a>
+        <a href="#sec-combinator" class="nav-link">02 灵感碰撞机</a>
+        <a href="#sec-cases" class="nav-link">03 骨架拆解库</a>
+        <a href="#sec-validator" class="nav-link">04 痛点雷达 & 试金石</a>
+        <a href="#sec-notebook" class="nav-link">
+          05 我的实验本 <span class="nav-count" id="notebookCount">2</span>
+        </a>
+        <button class="theme-btn" id="themeToggle" type="button">◐ 切换纸张/夜读</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO + FORMULA SANDBOX -->
+    <section class="hero-grid">
+      <div class="hero-editorial">
+        <div>
+          <div class="kicker">FIRST PRINCIPLES OF MAKING MONEY</div>
+          <h1 class="hero-headline">
+            别等“看懂一万个人怎么赚钱”，<br />
+            去拆解<em>一个真实麻烦</em>的最小闭环。
+          </h1>
+        </div>
+
+        <div class="axiom-box">
+          <p>底层公理：赚钱不是玄学，也不是追逐别人吃剩的风口。</p>
+          <small>
+            它的物理本质只有一句话：<strong>在别人已经愿意掏钱的地方，比现有方案「便宜 30% / 快一倍 / 更省心」地解决一个具体麻烦，再用代码、内容或 SOP 把它放大。</strong>
+          </small>
+        </div>
+
+        <div style="font-size:13.8px;color:var(--ink-secondary);display:grid;gap:6px;">
+          <div>✦ <strong>破除认知陷阱：</strong>当你刷到无数人都在教同一种“日入千金”套路时，超额利润往往早已消散。</div>
+          <div>✦ <strong>掌握骨架视角：</strong>不抄别人的表面项目，只拆「谁在痛 → 去哪截流 → 怎么建信 → 如何加杠杆」。</div>
+          <div>✦ <strong>最小行动标准：</strong>看 500 篇拆解，不如在 48 小时内向陌生人赚到合规的<strong>第一笔 ¥100</strong>。</div>
+        </div>
+
+        <div class="quick-actions">
+          <a href="#sec-combinator" class="btn btn-primary">⚡ 立即碰撞我的赚钱切口</a>
+          <a href="#sec-cases" class="btn btn-secondary">📖 查看 12 个真实赚钱骨架</a>
+        </div>
+      </div>
+
+      <!-- Interactive Revenue Equation Card -->
+      <div class="formula-card">
+        <div class="formula-header">
+          <div>
+            <div class="kicker">REVENUE EQUATION SANDBOX</div>
+            <div class="formula-title">收入四乘数推演沙盘（拖动滑块找瓶颈）</div>
+          </div>
+          <div class="preset-pills" id="presetPills"></div>
+        </div>
+
+        <div class="equation-banner">
+          <div>
+            <div class="eq-result-label">预估月度营收 = 流量 × 转化率 × 客单价 × 复购/杠杆</div>
+            <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:2px;" id="yearlyOut"></div>
+          </div>
+          <div class="eq-result-number" id="monthlyOut">¥5,346</div>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>① 精准触达人数</span>
+              <span class="slider-val" id="valTraffic">1,200 人/月</span>
+            </div>
+            <input type="range" id="slTraffic" min="50" max="20000" step="50" value="1200" />
+            <div class="slider-hint">看到你报价的精准痛点人群（非泛娱乐曝光）</div>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>② 信任转化率</span>
+              <span class="slider-val" id="valConv">2.5%</span>
+            </div>
+            <input type="range" id="slConv" min="0.2" max="12" step="0.1" value="2.5" />
+            <div class="slider-hint">由交付样板图、真实评价与低试错门槛决定</div>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>③ 客单价（问题痛度）</span>
+              <span class="slider-val" id="valPrice">¥99</span>
+            </div>
+            <input type="range" id="slPrice" min="9" max="3000" step="10" value="99" />
+            <div class="slider-hint">帮企业省钱/急救定高价；高频轻工具定低价</div>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>④ 复购与杠杆系数</span>
+              <span class="slider-val" id="valLeverage">1.8x</span>
+            </div>
+            <input type="range" id="slLeverage" min="1.0" max="5.0" step="0.1" value="1.8" />
+            <div class="slider-hint">1.0=纯一次性苦力；3.0+=代码工具/订阅/转介绍</div>
+          </div>
+        </div>
+
+        <div class="diagnosis-strip" id="formulaDiag"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 01: FIRST PRINCIPLES & ARBITRAGE DECAY -->
+    <section class="section" id="sec-principles">
+      <div class="section-head">
+        <div>
+          <div class="section-index">MODULE 01 · FOUNDATION</div>
+          <h2 class="section-title">底层认知：世上所有生意的 4 种价值原型与套利周期</h2>
+        </div>
+        <p class="section-sub">
+          任何合规生意剥掉外壳，都只是在出售以下四种价值之一。看懂“套利消散规律”，你就不会再给过气风口当接盘侠。
+        </p>
+      </div>
+
+      <div class="principles-layout">
+        <!-- 4 Value Archetypes -->
+        <div class="archetype-grid">
+          <div class="arch-card">
+            <span class="arch-tag tag-ochre">原型 01 · 最适合零成本破冰</span>
+            <h3>卖信息差与认知差</h3>
+            <p>你知道某个工具怎么配、某个政策怎么申办、哪里的货源或接口更好用，而对方不知道且不想花三天去踩坑。</p>
+            <div class="arch-meta">
+              <strong>典型载体：</strong>避坑指南、选型对比表、开源软件代配、行业研报。<br />
+              <strong>关键提醒：</strong>纯搬运信息寿命短，加入你的“实测筛选”才有溢价。
+            </div>
+          </div>
+
+          <div class="arch-card">
+            <span class="arch-tag tag-vermilion">原型 02 · 离首笔 ¥100 最近</span>
+            <h3>卖时间与确定性（执行力差）</h3>
+            <p>事情客户理论上自己也能学，但他没时间、嫌繁琐、或者截稿前夜怕出错（如标书排版、数据清洗、门店线上装修）。</p>
+            <div class="arch-meta">
+              <strong>典型载体：</strong>标准化小微代办、定制可视化网页、播客改图文。<br />
+              <strong>关键提醒：</strong>新手破冰首选！先赚辛苦钱摸透真痛点，再做自动化。
+            </div>
+          </div>
+
+          <div class="arch-card">
+            <span class="arch-tag tag-navy">原型 03 · 流量放大器</span>
+            <h3>卖情绪价值与注意力</h3>
+            <p>帮人缓解迷茫焦虑、获得身份认同、消磨无聊或带来审美愉悦。注意力聚集之处，自带高信任溢价。</p>
+            <div class="arch-meta">
+              <strong>典型载体：</strong>垂直IP内容、陪伴式打卡督学、高颜值数字周边。<br />
+              <strong>关键提醒：</strong>切忌泛娱乐起号（粉丝十万变现几百），要聚拢“有具体问题”的人。
+            </div>
+          </div>
+
+          <div class="arch-card">
+            <span class="arch-tag tag-emerald">原型 04 · 拉开收入量级的关键</span>
+            <h3>卖零边际成本杠杆（代码/模板）</h3>
+            <p>把前三种解决方案封装成一段脚本、一个单功能网页插件、一套飞书多维表格——做 1 份和卖 10,000 份成本几乎相同。</p>
+            <div class="arch-meta">
+              <strong>典型载体：</strong>微型工具站、浏览器插件、行业SOP模板包、自动化工作流。<br />
+              <strong>关键提醒：</strong>绝不要闭门造车写三个月代码！必须先用原型02验证有人买单。
+            </div>
+          </div>
+        </div>
+
+        <!-- Arbitrage Decay Interactive Panel -->
+        <div class="decay-panel">
+          <div>
+            <div class="kicker">WHY "SEEING EVERYONE DO IT" IS TOO LATE</div>
+            <h3 style="font-family:var(--font-serif);font-size:20px;margin-top:4px;">
+              套利消散三阶段：为什么“看到足够多人赚钱”反而是陷阱？
+            </h3>
+          </div>
+
+          <div class="stage-tabs" id="decayTabs"></div>
+          <div class="stage-detail" id="decayDetail"></div>
+
+          <div class="trap-checklist">
+            <strong>🛡️ 3 秒识破“割韭菜局”与“高危局”防身铁律：</strong>
+            <ul>
+              <li>凡是晒豪车截图却不展示<strong>具体客户痛点与交付物</strong>的，99% 赚的是你交的学费。</li>
+              <li>凡是涉及<strong>盗取公民隐私表单、黑灰产爬虫、跑分洗钱</strong>的，一票否决（违法且归零）。</li>
+              <li>看别人赚钱案例时，<strong>遮住他的具体品类</strong>，只抄他的「获客渠道 + 晒单方式 + 成交话术」。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 02: INTERACTIVE IDEA COMBINATOR -->
+    <section class="section" id="sec-combinator">
+      <div class="section-head">
+        <div>
+          <div class="section-index">MODULE 02 · IDEA SYNTHESIZER</div>
+          <h2 class="section-title">灵感碰撞机：手里的牌 × 谁在掏钱 × 交付载体</h2>
+        </div>
+        <p class="section-sub">
+          没想法是因为一直在“凭空苦想”。点选下方三个维度的标签（或点随机摇一摇），自动碰撞出可落地的小切口与 48 小时首单路径。
+        </p>
+      </div>
+
+      <div class="combinator-box">
+        <div class="selector-columns">
+          <div class="selector-group">
+            <div class="selector-group-title">
+              <span>① 我手里有的牌（能力/工具）</span>
+              <span class="kicker">SKILL</span>
+            </div>
+            <div class="chip-list" id="skillChips"></div>
+          </div>
+
+          <div class="selector-group">
+            <div class="selector-group-title">
+              <span>② 谁正在掏钱（目标人群）</span>
+              <span class="kicker">PAYING CROWD</span>
+            </div>
+            <div class="chip-list" id="audChips"></div>
+          </div>
+
+          <div class="selector-group">
+            <div class="selector-group-title">
+              <span>③ 怎么交付（变现形态）</span>
+              <span class="kicker">VEHICLE</span>
+            </div>
+            <div class="chip-list" id="fmtChips"></div>
+          </div>
+        </div>
+
+        <div class="combinator-toolbar">
+          <div style="font-size:13.5px;color:var(--ink-secondary);">
+            💡 <strong>组合建议：</strong>新手建议同时对比「标准化代办（最快见回头钱）」与「小工具/模板（长期睡后杠杆）」两种形态。
+          </div>
+          <button class="btn btn-primary" id="btnRollRandom" type="button">🎲 随机碰撞一组新灵感</button>
+        </div>
+
+        <div class="generated-results" id="blueprintResults"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 03: PROVEN SKELETON LIBRARY -->
+    <section class="section" id="sec-cases">
+      <div class="section-head">
+        <div>
+          <div class="section-index">MODULE 03 · SKELETON ARCHIVE</div>
+          <h2 class="section-title">骨架拆解库：12 个合规、低成本、可复制的小微赚钱模型</h2>
+        </div>
+        <p class="section-sub">
+          不要只看名字，请重点阅读每一张卡片里的【真痛点源头】与【首单测试法】——学会这套拆解肌肉记忆，你走在哪都能看到需求。
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tags" id="caseFilterTags"></div>
+        <input type="search" id="caseSearchInput" class="search-input" placeholder="搜索痛点/人群，如：跨境、标书、开源、本地..." />
+      </div>
+
+      <div class="cases-grid" id="casesGrid"></div>
+    </section>
+
+    <!-- MODULE 04: PAIN RADAR & 7D VALIDATOR -->
+    <section class="section" id="sec-validator">
+      <div class="section-head">
+        <div>
+          <div class="section-index">MODULE 04 · SIGNAL RADAR & LITMUS TEST</div>
+          <h2 class="section-title">真痛点挖掘指令台 & 点子第一性原理试金石</h2>
+        </div>
+        <p class="section-sub">
+          左边帮你去真实世界搜“谁在喊疼”，右边帮你在投入大量时间前给点子做一次冷酷体检。
+        </p>
+      </div>
+
+      <div class="radar-validator-grid">
+        <!-- Left: Pain Radar Search Builder -->
+        <div class="panel-card">
+          <div>
+            <div class="kicker">PAIN-POINT SEARCH OPERATORS</div>
+            <h3 style="font-family:var(--font-serif);font-size:20px;margin-top:4px;">
+              去“有人抱怨且掏钱”的地方挖需求
+            </h3>
+          </div>
+
+          <div class="keyword-builder">
+            <input type="text" id="radarKwInput" value="跨境电商" placeholder="输入你关注的领域词，如：播客、标书、美甲店、Shopify..." />
+          </div>
+
+          <div class="platform-tabs" id="radarPlatformTabs"></div>
+
+          <div class="diagnosis-strip" id="radarTip" style="background:var(--ochre-soft);border-left-color:var(--ochre);"></div>
+
+          <div class="query-list" id="radarQueries"></div>
+
+          <div style="font-size:12.5px;color:var(--ink-muted);margin-top:auto;">
+            用法：复制上方组合词，直接粘贴到对应平台的搜索框，专门翻看<strong>最近 30 天内</strong>评论区求解决、求代做、吐槽难用的真实帖子。
+          </div>
+        </div>
+
+        <!-- Right: 7D Idea Validator -->
+        <div class="panel-card">
+          <div>
+            <div class="kicker">7-DIMENSION LITMUS TEST</div>
+            <h3 style="font-family:var(--font-serif);font-size:20px;margin-top:4px;">
+              点子可行性试金石（动手前先过这 7 关）
+            </h3>
+          </div>
+
+          <input
+            type="text"
+            id="validatorIdeaInput"
+            class="search-input"
+            style="width:100%;"
+            placeholder="输入你准备测试的点子名称（或从上方碰撞机一键送入）..."
+          />
+
+          <div class="validator-score-box">
+            <div>
+              <div class="eq-result-label">第一性原理综合体检得分</div>
+              <div style="font-size:12px;color:var(--ink-muted);">加权计算痛度刚性、付费验证与合规复利</div>
+            </div>
+            <div class="score-big" id="validatorScoreOut">78 分</div>
+          </div>
+
+          <div id="validatorSliders"></div>
+
+          <div class="diagnosis-strip" id="validatorVerdict"></div>
+
+          <button class="btn btn-primary" id="btnSaveValidated" type="button">★ 将评估结果存入我的实验本</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 05: PERSONAL ¥100 LOOP NOTEBOOK -->
+    <section class="section" id="sec-notebook">
+      <div class="section-head">
+        <div>
+          <div class="section-index">MODULE 05 · ACTION LEDGER</div>
+          <h2 class="section-title">我的「首笔 ¥100 最小闭环」实验本</h2>
+        </div>
+        <p class="section-sub">
+          所有记录自动保存在本地浏览器中。不要同时开 10 个坑，每次只挑 1 个点子推进到「48h 挂单实测中」！
+        </p>
+      </div>
+
+      <div class="notebook-controls">
+        <input type="text" id="customNoteInput" placeholder="随手记下一个新发现的痛点或变现切口（例如：帮独立播客主做每期金句图文排版 ¥99/期）..." />
+        <button class="btn btn-primary" id="btnAddCustomNote" type="button">+ 新增实验课题</button>
+        <button class="btn btn-secondary" id="btnExportMd" type="button">⬇ 导出 Markdown 研报</button>
+      </div>
+
+      <div class="notebook-grid" id="notebookGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <span>造血手账 · 赚钱第一性原理与灵感实验室 — 只赚阳光下可复利十年的钱</span>
+      <span>提示：数据实时存储于本地浏览器 LocalStorage，可随时导出 Markdown 备份</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+/*__INLINE_DATA__*/
+/*__INLINE_APP__*/
+  </script>
+</body>
+</html>
